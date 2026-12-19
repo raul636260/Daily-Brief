@@ -44,6 +44,64 @@ function categoryFor(feedCategory, title, summary) {
   return feedCategory || "National";
 }
 
+
+function classifyExamRelevance(item) {
+  const text = (item.title + " " + item.summary).toLowerCase();
+  const syllabus = [];
+  const reasons = [];
+  let score = 0;
+
+  const add = (points, label, reason) => {
+    score += points;
+    if (label && !syllabus.includes(label)) syllabus.push(label);
+    if (reason && !reasons.includes(reason)) reasons.push(reason);
+  };
+
+  if (/karnataka|bengaluru|bangalore|mysuru|mysore|belagavi|hubballi|dharwad|kalaburagi|vijayapura|ಕರ್ನಾಟಕ|ಬೆಂಗಳೂರು/.test(text)) {
+    add(5, "KAS · Karnataka", "Karnataka-specific development");
+  }
+  if (/supreme court|high court|constitutional|constitution|fundamental right|article \d+|federalism|judicial|court ruling|judgment|directive principle/.test(text)) {
+    add(6, "GS-II · Polity & Constitution", "Constitutional or judicial significance");
+  }
+  if (/parliament|lok sabha|rajya sabha|bill |act,|legislation|ordinance|cabinet|government scheme|welfare scheme|ministry|governance|election commission|cag|finance commission|local body|panchayat|municipal/.test(text)) {
+    add(4, "GS-II · Governance", "Governance, legislation or public policy");
+  }
+  if (/gdp|inflation|reserve bank|rbi|repo rate|monetary policy|fiscal|budget|tax|gst|employment|unemployment|trade deficit|exports|imports|banking|economic survey|financial inclusion/.test(text)) {
+    add(4, "GS-III · Economy", "Economic policy or macroeconomic impact");
+  }
+  if (/climate|biodiversity|wildlife|forest|pollution|renewable|solar|emission|wetland|conservation|environment|national park/.test(text)) {
+    add(4, "GS-III · Environment", "Environment or biodiversity relevance");
+  }
+  if (/isro|space|satellite|artificial intelligence|\bai\b|semiconductor|cyber|quantum|biotechnology|vaccine|research|technology|digital public infrastructure/.test(text)) {
+    add(3, "GS-III · Science & Technology", "Science, technology or innovation");
+  }
+  if (/agriculture|farmer|farmers|crop|irrigation|food security|fertili[sz]er|minimum support price|\bmsp\b|rural development/.test(text)) {
+    add(4, "GS-III · Agriculture", "Agriculture, food security or rural livelihoods");
+  }
+  if (/united nations|\bun\b|world bank|imf|wto|g20|brics|foreign policy|diplomacy|treaty|international relations|bilateral|geopolit/.test(text)) {
+    add(3, "GS-II · International Relations", "International relations or multilateral institutions");
+  }
+  if (/ethic|transparen|accountab|corruption|integrity|civil service|public service delivery/.test(text)) {
+    add(2, "GS-IV · Ethics", "Public ethics or accountability");
+  }
+  if (/history|heritage|archaeolog|freedom struggle|historical monument|culture|classical language/.test(text)) {
+    add(2, "GS-I · History & Culture", "History, culture or heritage relevance");
+  }
+
+  if (item.category === "Karnataka") score += 1;
+  if (/Press Information Bureau/i.test(item.source || "")) score += 1;
+  if (/The Hindu/i.test(item.source || "")) score += 1;
+
+  const priority = score >= 9 ? "High" : score >= 5 ? "Medium" : "Standard";
+  return {
+    examScore: score,
+    examPriority: priority,
+    syllabus: syllabus.slice(0, 3),
+    whyRelevant: reasons.slice(0, 2).join(" · ") || "General current-affairs awareness",
+    relevance: syllabus.slice(0, 2).join(" · ") || "UPSC · KAS current affairs"
+  };
+}
+
 function hash(value) {
   let h = 2166136261;
   for (let i = 0; i < value.length; i++) { h ^= value.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -69,16 +127,16 @@ function parseFeed(xml, feed) {
     const publishedAt = parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : null;
     const category = categoryFor(feed.category, title, summary);
     if (/\b(cricket|ipl|football|tennis|celebrity|film release|box office|movie review|fashion week)\b/i.test(title)) continue;
-    items.push({
+    const baseItem = {
       id: "n-" + hash(link),
       title,
       summary: summary || "Open the original source for the full report.",
       category,
       source: feed.name,
       url: link,
-      publishedAt,
-      relevance: category === "Karnataka" ? "KAS · Karnataka focus" : "UPSC · KAS current affairs"
-    });
+      publishedAt
+    };
+    items.push({ ...baseItem, ...classifyExamRelevance(baseItem) });
   }
   return items;
 }
