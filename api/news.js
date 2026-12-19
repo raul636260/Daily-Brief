@@ -57,7 +57,7 @@ function classifyExamRelevance(item) {
     if (reason && !reasons.includes(reason)) reasons.push(reason);
   };
 
-  if (/karnataka|bengaluru|bangalore|mysuru|mysore|belagavi|hubballi|dharwad|kalaburagi|vijayapura|ಕರ್ನಾಟಕ|ಬೆಂಗಳೂರು/.test(text)) {
+  if (item.category === "Karnataka" || /karnataka|bengaluru|bangalore|mysuru|mysore|belagavi|hubballi|dharwad|kalaburagi|vijayapura|ಕರ್ನಾಟಕ|ಬೆಂಗಳೂರು/.test(text)) {
     add(5, "KAS · Karnataka", "Karnataka-specific development");
   }
   if (/supreme court|high court|constitutional|constitution|fundamental right|article \d+|federalism|judicial|court ruling|judgment|directive principle/.test(text)) {
@@ -66,19 +66,19 @@ function classifyExamRelevance(item) {
   if (/parliament|lok sabha|rajya sabha|bill |act,|legislation|ordinance|cabinet|government scheme|welfare scheme|ministry|governance|election commission|cag|finance commission|local body|panchayat|municipal/.test(text)) {
     add(4, "GS-II · Governance", "Governance, legislation or public policy");
   }
-  if (/gdp|inflation|reserve bank|rbi|repo rate|monetary policy|fiscal|budget|tax|gst|employment|unemployment|trade deficit|exports|imports|banking|economic survey|financial inclusion/.test(text)) {
+  if (item.category === "Economy" || /gdp|inflation|reserve bank|rbi|repo rate|monetary policy|fiscal|budget|tax|gst|employment|unemployment|trade deficit|exports|imports|banking|economic survey|financial inclusion/.test(text)) {
     add(4, "GS-III · Economy", "Economic policy or macroeconomic impact");
   }
-  if (/climate|biodiversity|wildlife|forest|pollution|renewable|solar|emission|wetland|conservation|environment|national park/.test(text)) {
+  if (item.category === "Environment" || /climate|biodiversity|wildlife|forest|pollution|renewable|solar|emission|wetland|conservation|environment|national park/.test(text)) {
     add(4, "GS-III · Environment", "Environment or biodiversity relevance");
   }
-  if (/isro|space|satellite|artificial intelligence|\bai\b|semiconductor|cyber|quantum|biotechnology|vaccine|research|technology|digital public infrastructure/.test(text)) {
+  if (item.category === "Science & Tech" || /isro|space|satellite|artificial intelligence|\bai\b|semiconductor|cyber|quantum|biotechnology|vaccine|research|technology|digital public infrastructure/.test(text)) {
     add(3, "GS-III · Science & Technology", "Science, technology or innovation");
   }
-  if (/agriculture|farmer|farmers|crop|irrigation|food security|fertili[sz]er|minimum support price|\bmsp\b|rural development/.test(text)) {
+  if (item.category === "Agriculture" || /agriculture|farmer|farmers|crop|irrigation|food security|fertili[sz]er|minimum support price|\bmsp\b|rural development/.test(text)) {
     add(4, "GS-III · Agriculture", "Agriculture, food security or rural livelihoods");
   }
-  if (/united nations|\bun\b|world bank|imf|wto|g20|brics|foreign policy|diplomacy|treaty|international relations|bilateral|geopolit/.test(text)) {
+  if (item.category === "International" || /united nations|\bun\b|world bank|imf|wto|g20|brics|foreign policy|diplomacy|treaty|international relations|bilateral|geopolit/.test(text)) {
     add(3, "GS-II · International Relations", "International relations or multilateral institutions");
   }
   if (/ethic|transparen|accountab|corruption|integrity|civil service|public service delivery/.test(text)) {
@@ -88,7 +88,6 @@ function classifyExamRelevance(item) {
     add(2, "GS-I · History & Culture", "History, culture or heritage relevance");
   }
 
-  if (item.category === "Karnataka") score += 1;
   if (/Press Information Bureau/i.test(item.source || "")) score += 1;
   if (/The Hindu/i.test(item.source || "")) score += 1;
 
