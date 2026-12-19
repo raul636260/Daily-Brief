@@ -1,0 +1,18 @@
+{
+  "name": "DailyBrief — UPSC & KAS Current Affairs",
+  "short_name": "DailyBrief",
+  "description": "A current-affairs learning dashboard for UPSC and KAS aspirants.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#315be8",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
