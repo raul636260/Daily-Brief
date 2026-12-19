@@ -21,6 +21,8 @@ No environment variables or npm dependencies are required for the current versio
 - Suggested syllabus connections across GS-I, GS-II, GS-III, GS-IV and Karnataka-focused KAS topics
 - Separate For UPSC/KAS relevance and Latest feed sorting
 - Learn library with structured concept and Karnataka-focused notes
+- Ask tab (Doubt Desk) that finds relevant material in the built-in learning library and current feed, stores questions locally, and tracks resolved/open doubts
+- Refined responsive UI with refreshed cards, typography, spacing, colours and six-tab bottom navigation
 - Flashcards with Again/Good/Easy ratings and spaced review scheduling
 - Prelims practice with explanations and locally recorded accuracy
 - Mains answer-writing prompts with saved local drafts and word counts
@@ -39,7 +41,7 @@ The API fetches RSS feeds from the Press Information Bureau and The Hindu sectio
 Feed availability and story counts can vary by publisher. If one source is temporarily unavailable, the endpoint returns stories from the remaining sources and reports partial availability.
 
 ## Content and functionality boundaries
-The feed displays publisher headlines and short RSS excerpts; it does not reproduce complete articles or yet generate AI explainers. Always open the linked source for full reporting and verify important facts against original government documents or official notifications. The Learn, Revise, Practice and Progress sections use browser local storage. Flashcard schedules, Mains drafts, quiz statistics, saved stories and syllabus checkmarks stay on the current device/browser and are not yet synced across devices or accounts. Prelims questions are a small starter set; Mains drafts are not AI-evaluated in this version.
+The feed displays publisher headlines and short RSS excerpts; it does not reproduce complete articles or yet generate AI explainers. Always open the linked source for full reporting and verify important facts against original government documents or official notifications. The Ask, Learn, Revise, Practice and Progress sections use browser local storage. The Ask tab is a local retrieval experience over available lessons and feed excerpts, not a generative AI tutor. Flashcard schedules, Mains drafts, quiz statistics, saved stories and syllabus checkmarks stay on the current device/browser and are not yet synced across devices or accounts. Prelims questions are a small starter set; Mains drafts are not AI-evaluated in this version.
 
 ## Local preview
 Run `python -m http.server 8000` from this directory and open `http://localhost:8000`. The live news endpoint requires deployment on Vercel.
