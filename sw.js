@@ -1,4 +1,4 @@
-const CACHE="dailybrief-pwa-v4";
+const CACHE="dailybrief-pwa-v5";
 const SHELL=["./","./index.html","./manifest.webmanifest","./icon.svg"];
 
 self.addEventListener("install",event=>{
