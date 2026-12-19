@@ -12,37 +12,108 @@
 <link rel="apple-touch-icon" href="./icon.svg">
 <title>DailyBrief — Current affairs, made clear</title>
 <style>
-:root{color-scheme:light;--bg:#f4f6fb;--panel:#fff;--ink:#182238;--muted:#68758c;--line:#e4e9f2;--blue:#315be8;--bluewash:#eaf0ff;--green:#16845c;--shadow:0 8px 28px rgba(28,43,75,.06)}
-[data-theme=dark]{color-scheme:dark;--bg:#0e1522;--panel:#172235;--ink:#edf2ff;--muted:#a1aec3;--line:#2b3a51;--blue:#91aaff;--bluewash:#243657;--green:#60c99b;--shadow:0 8px 28px rgba(0,0,0,.18)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:0 auto;padding:0 17px}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 10px}.headrow{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:-.6px}.brand img{width:36px;height:36px}.actions{display:flex;gap:8px}.icon{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 11px}
-.hero{padding:27px 0 14px}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.5px;font-weight:850;text-transform:uppercase}.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.07;letter-spacing:-1.8px;margin:8px 0}.hero p{max-width:620px;color:var(--muted);margin:9px 0}.date{font-size:12px;color:var(--muted);margin-top:12px}
-.search{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);outline:none}.filters{display:flex;gap:8px;overflow:auto;padding:12px 0 16px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;padding:8px 13px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;font-size:12px}.chip.active{background:var(--bluewash);border-color:var(--blue);color:var(--blue);font-weight:800}
-.section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 11px}.section h2{font-size:20px;margin:0;letter-spacing:-.5px}.section span{font-size:12px;color:var(--muted)}.feedtools{display:flex;align-items:center;gap:9px}.refreshbtn{border:1px solid var(--line);background:var(--panel);color:var(--blue);border-radius:11px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}.refreshbtn:disabled{opacity:.65;cursor:wait}.refreshbtn.spinning .refreshicon{display:inline-block;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.feedstatus{font-size:11px;color:var(--muted);margin:0 0 8px;min-height:16px}
-.nav{min-width:48px;font-size:9px}.nav strong{font-size:18px}
+
+:root{color-scheme:light;--bg:#f5f7fc;--panel:#fff;--ink:#17243a;--muted:#718097;--line:#e5eaf3;--blue:#5367e8;--bluewash:#eef1ff;--green:#16845c;--shadow:0 10px 30px rgba(24,39,75,.055);--shadow-strong:0 16px 44px rgba(24,39,75,.09);--radius:19px}
+[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--panel:#141f31;--ink:#edf2ff;--muted:#9eacc2;--line:#29384e;--blue:#9aabff;--bluewash:#202e4a;--green:#60c99b;--shadow:0 10px 30px rgba(0,0,0,.18);--shadow-strong:0 16px 44px rgba(0,0,0,.3)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,rgba(83,103,232,.07),transparent 34%),var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(112px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.headrow{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:-.7px}
+.brand img{width:37px;height:37px;border-radius:12px;box-shadow:0 4px 12px rgba(49,91,232,.15)}
+.actions{display:flex;gap:8px}
+.icon{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:13px;padding:8px 11px;box-shadow:var(--shadow)}
+.hero{position:relative;overflow:hidden;padding:24px 22px 22px;margin:23px 0 17px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 88%,var(--bluewash)),var(--panel) 68%);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;right:-55px;top:-85px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(83,103,232,.12),transparent 68%);pointer-events:none}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:1.45px;font-weight:850;text-transform:uppercase}
+.hero h1{position:relative;z-index:1;font-size:clamp(29px,6.5vw,42px);line-height:1.08;letter-spacing:-1.7px;margin:9px 0 10px;max-width:760px}
+.hero p{position:relative;z-index:1;max-width:640px;color:var(--muted);margin:0;font-size:14px;line-height:1.65}
+.date{font-size:12px;color:var(--muted);margin-top:13px;font-weight:650}
+.search{width:100%;padding:14px 15px;border-radius:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);outline:none;box-shadow:0 3px 12px rgba(24,39,75,.025);transition:border-color .18s,box-shadow .18s}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 14%,transparent)}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0 16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:8px 13px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;font-size:11px;font-weight:700;transition:all .18s}
+.chip.active{background:var(--bluewash);border-color:color-mix(in srgb,var(--blue) 45%,var(--line));color:var(--blue);font-weight:850}
+.section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.section h2{font-size:19px;margin:0;letter-spacing:-.55px;font-weight:850}
+.section span{font-size:11px;color:var(--muted);font-weight:650}
+.feedtools{display:flex;align-items:center;gap:9px}
+.refreshbtn{border:1px solid color-mix(in srgb,var(--blue) 20%,var(--line));background:var(--bluewash);color:var(--blue);border-radius:12px;padding:9px 13px;font-size:11px;font-weight:850;white-space:nowrap;transition:transform .15s,filter .15s}
+.refreshbtn:active{transform:scale(.97)}
+.refreshbtn:disabled{opacity:.65;cursor:wait}
+.refreshbtn.spinning .refreshicon{display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feedstatus{font-size:11px;color:var(--muted);margin:0 0 8px;min-height:16px}
+.feed-sort{display:flex;gap:7px;margin:0 0 12px}
+.sortbtn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 12px;border-radius:11px;font-size:11px;font-weight:750}
+.sortbtn.active{border-color:var(--blue);background:var(--bluewash);color:var(--blue)}
+.priority{display:inline-flex;align-items:center;padding:3px 7px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.15px}
+.priority.high{background:#e7f5ed;color:#16734b}.priority.medium{background:#fff3d9;color:#8a5b05}.priority.standard{background:var(--bluewash);color:var(--blue)}
+[data-theme=dark] .priority.high{background:#173b2d;color:#75d5a5}[data-theme=dark] .priority.medium{background:#403316;color:#ffd27a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card h3{font-size:17px;line-height:1.3;letter-spacing:-.35px;margin:10px 0 7px}
+.card p{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.62}
+.card .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+.tag{background:var(--bluewash);color:var(--blue);padding:5px 9px;border-radius:99px;font-weight:850}
+.relevance{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.1px}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px}
+.linkbtn{border:0;background:none;color:var(--blue);padding:7px 0;font-size:12px;font-weight:850}
+.savebtn,.softbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 11px;border-radius:11px;font-size:11px;font-weight:750}
+.notice{font-size:11px;color:var(--muted);line-height:1.6;padding:13px 2px}
+.empty{grid-column:1/-1;text-align:center;padding:30px 18px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:17px;font-size:13px}
+.view{display:none}.view.active{display:block}
+.reading{max-width:760px;margin:0 auto}
+.reading h1{font-size:clamp(27px,6vw,38px);line-height:1.12;letter-spacing:-1.1px}
+.reading p{font-size:16px;line-height:1.8}
+.reading .muted{color:var(--muted);font-size:13px}
+.back{margin:15px 0 5px}
+.sourcebox{background:var(--bluewash);border:1px solid color-mix(in srgb,var(--blue) 12%,var(--line));border-radius:15px;padding:15px;margin:18px 0;font-size:12px;line-height:1.65}
+.answer{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);font-size:13px}
+.answer.correct{border-color:#159866;background:color-mix(in srgb,#159866 10%,var(--panel))}
+.answer.wrong{border-color:#d15b5b;background:color-mix(in srgb,#d15b5b 10%,var(--panel))}
+.bottom{position:fixed;left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:space-around;gap:2px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(22px);border:1px solid color-mix(in srgb,var(--line) 90%,transparent);border-radius:20px;padding:7px 5px;box-shadow:0 9px 35px rgba(15,27,53,.16)}
+.nav{border:0;background:none;color:var(--muted);display:flex;flex:1;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:7px 1px;border-radius:13px;font-size:9px;font-weight:750;letter-spacing:-.1px;transition:background .18s,color .18s}
+.nav strong{font-size:17px;line-height:1.1;font-weight:600}
+.nav.active{color:var(--blue);background:var(--bluewash);font-weight:900}
+.hide{display:none!important}
+.nav{min-width:0}
 .lesson-chip{display:inline-flex;padding:4px 8px;border-radius:99px;background:var(--bluewash);color:var(--blue);font-size:10px;font-weight:800}
 .study-card{min-height:170px}
-.flashcard-face{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--bluewash);margin:10px 0 14px}
+.flashcard-face{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;border:1px solid var(--line);border-radius:17px;background:var(--bluewash);margin:10px 0 14px}
 .flashcard-face h2{font-size:23px;line-height:1.35;margin:8px 0}
 .flashcard-face p{color:var(--muted);margin:0}
 .flashcard-actions{display:flex;gap:8px;flex-wrap:wrap}
 .flashcard-actions button{flex:1;min-width:80px}
 .rating-again{border-color:#c85a5a;color:#ba4444}.rating-good{border-color:#16845c;color:#16845c}.rating-easy{border-color:var(--blue);color:var(--blue)}
-.progress-stat{padding:15px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}
-.progress-stat .number{font-size:27px;font-weight:850;letter-spacing:-1px}
-.progress-stat .label{font-size:12px;color:var(--muted)}
+.progress-stat{padding:17px;border-radius:17px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+.progress-stat .number{font-size:27px;font-weight:900;letter-spacing:-1px}
+.progress-stat .label{font-size:11px;color:var(--muted);font-weight:650}
 .progress-track{height:8px;border-radius:20px;background:var(--line);overflow:hidden;margin:9px 0}
 .progress-fill{height:100%;background:var(--blue);border-radius:20px}
-.syllabus-row{display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.syllabus-row{display:flex;align-items:flex-start;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:12px}
 .syllabus-row:last-child{border-bottom:0}
 .syllabus-row input{margin-top:3px;accent-color:var(--blue);width:17px;height:17px}
-.draft-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.draft-item{padding:13px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:var(--panel)}
 .draft-item p{font-size:12px;color:var(--muted);white-space:pre-wrap;max-height:95px;overflow:hidden}
-.feed-sort{display:flex;gap:7px;margin:0 0 12px}.sortbtn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;border-radius:10px;font-size:11px;font-weight:750}.sortbtn.active{border-color:var(--blue);background:var(--bluewash);color:var(--blue)}.priority{display:inline-flex;align-items:center;padding:3px 7px;border-radius:99px;font-size:10px;font-weight:850;letter-spacing:.15px}.priority.high{background:#e7f5ed;color:#16734b}.priority.medium{background:#fff3d9;color:#8a5b05}.priority.standard{background:var(--bluewash);color:var(--blue)}[data-theme=dark] .priority.high{background:#173b2d;color:#75d5a5}[data-theme=dark] .priority.medium{background:#403316;color:#ffd27a}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.card .meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:11px}.tag{background:var(--bluewash);color:var(--blue);padding:4px 8px;border-radius:99px;font-weight:800}.card h3{font-size:17px;line-height:1.27;letter-spacing:-.3px;margin:10px 0 7px}.card p{font-size:13px;color:var(--muted);margin:0 0 12px}.relevance{font-size:11px;font-weight:750;color:var(--muted)}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:8px}.linkbtn{border:0;background:none;color:var(--blue);padding:7px 0;font-weight:800}.savebtn,.softbtn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 10px;border-radius:10px}.notice{font-size:12px;color:var(--muted);line-height:1.55;padding:13px 2px}.empty{grid-column:1/-1;text-align:center;padding:30px 15px;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:16px}
-.view{display:none}.view.active{display:block}.reading{max-width:760px;margin:0 auto}.reading h1{font-size:clamp(27px,6vw,38px);line-height:1.12;letter-spacing:-1.1px}.reading p{font-size:16px;line-height:1.8}.reading .muted{color:var(--muted);font-size:13px}.back{margin:15px 0 5px}.sourcebox{background:var(--bluewash);border-radius:14px;padding:14px;margin:20px 0;font-size:13px}.answer{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}.answer.correct{border-color:#159866;background:color-mix(in srgb,#159866 10%,var(--panel))}.answer.wrong{border-color:#d15b5b;background:color-mix(in srgb,#d15b5b 10%,var(--panel))}.bottom{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--panel) 95%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.nav{border:0;background:none;color:var(--muted);display:grid;justify-items:center;gap:2px;min-width:58px;padding:4px;font-size:10px}.nav strong{font-size:19px;font-weight:500}.nav.active{color:var(--blue);font-weight:850}.hide{display:none!important}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.hero{padding-top:23px}.card{border-radius:15px}.wrap{padding-left:15px;padding-right:15px}}
-@media(min-width:800px){body{padding-bottom:28px}.bottom{position:static;max-width:1016px;margin:25px auto 0;border:1px solid var(--line);border-radius:16px}.nav{font-size:12px}.nav strong{display:none}}
+.doubt-composer{padding:18px}
+.doubt-composer textarea{display:block;margin:11px 0 4px;min-height:110px;resize:vertical}
+.doubt-result{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);margin:10px 0;box-shadow:var(--shadow)}
+.doubt-result h3{font-size:15px;margin:7px 0}
+.doubt-result p{font-size:12px;color:var(--muted);line-height:1.65;margin:7px 0}
+.doubt-history-item{padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:9px 0}
+.doubt-history-item.resolved{opacity:.65}
+.doubt-history-item .question{font-size:13px;font-weight:800;line-height:1.45}
+.doubt-history-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.doubt-history-actions button{border:0;background:none;color:var(--blue);padding:4px 0;font-size:10px;font-weight:800}
+.doubt-history-item.resolved .question{text-decoration:line-through}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero{padding:21px 18px 20px;margin-top:17px}.card{border-radius:17px}.wrap{padding-left:15px;padding-right:15px}.bottom{left:7px;right:7px}.nav{font-size:8px;padding:7px 0}.nav strong{font-size:16px}.section{margin-top:20px}}
+@media(min-width:800px){body{padding-bottom:28px}.bottom{position:static;max-width:780px;margin:25px auto 0;border-radius:17px;left:auto;right:auto}.nav{font-size:12px}.nav strong{display:none}.hero{padding:30px;margin-top:27px}.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-strong);border-color:color-mix(in srgb,var(--blue) 22%,var(--line))}}
 </style>
 </head>
 <body>
@@ -59,6 +130,20 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 91
 <div class="hero"><div class="eyebrow">Build your understanding</div><h1>Learn concepts, not just headlines.</h1><p>Structured background notes connected to the UPSC and KAS syllabus.</p></div>
 <div class="section"><h2>Learning library</h2><span id="learnCount">Lessons</span></div><div class="grid" id="learnGrid"></div>
 <div class="section"><h2>Your reading lists</h2></div><div class="grid"><article class="card"><h3>Saved stories</h3><p>Keep important news and lessons for later revision.</p><button class="linkbtn" onclick="show('saved')">Open saved items →</button></article><article class="card"><h3>Background archive</h3><p>Foundational themes to revisit during preparation.</p><button class="linkbtn" onclick="show('archive')">Open archive →</button></article></div>
+</section>
+<section class="view" id="ask">
+<div class="hero"><div class="eyebrow">Your personal doubt desk</div><h1>Ask until it makes sense.</h1><p>Ask a question about a concept, current-affairs topic or Karnataka-specific issue. DailyBrief will find the most relevant material in its study library.</p></div>
+<div class="card doubt-composer">
+<form id="doubtForm">
+<label for="doubtInput"><strong>What are you trying to understand?</strong></label>
+<textarea class="search" id="doubtInput" rows="4" maxlength="700" minlength="4" required placeholder="For example: How are Fundamental Rights different from DPSPs?"></textarea>
+<div class="cardfoot"><span class="relevance">Questions are saved on this device</span><button class="refreshbtn" type="submit">Find an explanation →</button></div>
+</form>
+</div>
+<div id="doubtResponse" aria-live="polite"><div class="empty">Ask your first question to find related lessons and news.</div></div>
+<div class="section"><h2>My questions</h2><span id="doubtCount">Your doubt history</span></div>
+<div id="doubtHistory"></div>
+<div class="notice">This version searches DailyBrief's built-in lessons and fetched news excerpts. It does not yet generate new AI answers. When a question is outside the library, it will say so rather than invent an answer.</div>
 </section>
 <section class="view" id="revise">
 <div class="hero"><div class="eyebrow">Active recall</div><h1>Revise and retain.</h1><p>Review one card at a time. Rate how well you remembered it to schedule the next review.</p></div>
@@ -89,7 +174,7 @@ header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 91
 <section class="view" id="archive"><div class="hero"><div class="eyebrow">Build your context</div><h1>From the archives</h1><p>Foundational themes worth revisiting throughout your preparation.</p></div><div class="grid" id="archiveStories"></div><button class="softbtn back" onclick="show('learn')">← Back to Learn</button></section>
 <section class="view" id="article"><div class="reading"><button class="softbtn back" id="back">← Back to briefing</button><article id="articleBody"></article></div></section>
 </main>
-<nav class="bottom" aria-label="Main navigation"><button class="nav active" data-view="briefing"><strong>▤</strong>Briefing</button><button class="nav" data-view="learn"><strong>⌑</strong>Learn</button><button class="nav" data-view="revise"><strong>✧</strong>Revise</button><button class="nav" data-view="practice"><strong>✓</strong>Practice</button><button class="nav" data-view="progress"><strong>▥</strong>Progress</button></nav>
+<nav class="bottom" aria-label="Main navigation"><button class="nav active" data-view="briefing"><strong>▤</strong>Briefing</button><button class="nav" data-view="learn"><strong>⌑</strong>Learn</button><button class="nav" data-view="ask"><strong>?</strong>Ask</button><button class="nav" data-view="revise"><strong>✧</strong>Revise</button><button class="nav" data-view="practice"><strong>✓</strong>Practice</button><button class="nav" data-view="progress"><strong>▥</strong>Progress</button></nav>
 <script>
 const stories=[
 {id:1,category:"National",title:"Parliamentary committees and legislative scrutiny",summary:"How committee examination, expert evidence and cross-party deliberation strengthen the legislative process.",relevance:"UPSC GS-II · KAS Polity",body:["Parliamentary committees allow legislators to examine matters in greater detail than is usually possible during floor debates. Department-related standing committees examine subjects such as demands for grants, bills referred to them and policy documents within their areas.","Committee recommendations are generally persuasive rather than binding. Their value lies in detailed scrutiny, deliberation and the opportunity to draw on expert evidence. Connect this topic with parliamentary control over the executive and legislative accountability."],source:"DailyBrief educational note"},
@@ -116,7 +201,7 @@ const questions=[
 {q:"Which body recommends the distribution of certain tax revenues between the Union and States?",opts:["Election Commission","Finance Commission","NITI Aayog","CAG"],a:1,why:"The Finance Commission is constituted under Article 280."},
 {q:"Which constitutional office is provided for under Article 153?",opts:["Chief Minister","Governor","Speaker","Advocate General"],a:1,why:"Article 153 provides for a Governor for each State."}
 ];
-let filter="All",saved=JSON.parse(localStorage.getItem("dailybrief-saved")||"[]"),savedItems=JSON.parse(localStorage.getItem("dailybrief-saved-items")||"{}"),newsStories=JSON.parse(localStorage.getItem("dailybrief-news-cache")||"[]"),questionIndex=0,score=0,refreshing=false,feedSort=localStorage.getItem("dailybrief-sort")||"relevance";let learnedItems=JSON.parse(localStorage.getItem("dailybrief-learned")||"[]"),flashcardProgress=JSON.parse(localStorage.getItem("dailybrief-flashcards")||"{}"),practiceStats=JSON.parse(localStorage.getItem("dailybrief-practice")||'{"attempts":0,"correct":0,"mainsDrafts":0}'),mainsDrafts=JSON.parse(localStorage.getItem("dailybrief-mains")||"[]"),syllabusCovered=JSON.parse(localStorage.getItem("dailybrief-syllabus")||"[]"),activeFlashcard=null,flashcardFlipped=false;
+let filter="All",saved=JSON.parse(localStorage.getItem("dailybrief-saved")||"[]"),savedItems=JSON.parse(localStorage.getItem("dailybrief-saved-items")||"{}"),newsStories=JSON.parse(localStorage.getItem("dailybrief-news-cache")||"[]"),questionIndex=0,score=0,refreshing=false,feedSort=localStorage.getItem("dailybrief-sort")||"relevance";let doubtHistory=JSON.parse(localStorage.getItem("dailybrief-doubts")||"[]"),currentDoubtMatches=[];let learnedItems=JSON.parse(localStorage.getItem("dailybrief-learned")||"[]"),flashcardProgress=JSON.parse(localStorage.getItem("dailybrief-flashcards")||"{}"),practiceStats=JSON.parse(localStorage.getItem("dailybrief-practice")||'{"attempts":0,"correct":0,"mainsDrafts":0}'),mainsDrafts=JSON.parse(localStorage.getItem("dailybrief-mains")||"[]"),syllabusCovered=JSON.parse(localStorage.getItem("dailybrief-syllabus")||"[]"),activeFlashcard=null,flashcardFlipped=false;
 const $=id=>document.getElementById(id);
 
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
@@ -145,7 +230,17 @@ window.loadMainsDraft=id=>{const d=mainsDrafts.find(x=>x.id===id);if(!d)return;$
 window.deleteMainsDraft=id=>{mainsDrafts=mainsDrafts.filter(x=>x.id!==id);localStorage.setItem("dailybrief-mains",JSON.stringify(mainsDrafts));renderMains();renderProgress()};
 function updateMainsWords(){$("mainsWordCount").textContent=(($("mainsAnswer").value.trim().match(/\S+/g)||[]).length)+" words"}
 function saveMainsDraft(){const answer=$("mainsAnswer").value.trim();if(!answer){$("mainsGuidance").textContent="Write a few points before saving your draft.";return}const q=mainsQuestions[Number($("mainsPrompt").value)||0];const words=(answer.match(/\S+/g)||[]).length;const item={id:"m"+Date.now(),prompt:q.q,syllabus:q.syllabus,answer,words,savedAt:new Date().toISOString()};mainsDrafts.push(item);localStorage.setItem("dailybrief-mains",JSON.stringify(mainsDrafts));practiceStats.mainsDrafts=mainsDrafts.length;localStorage.setItem("dailybrief-practice",JSON.stringify(practiceStats));recordStudyActivity();renderMains();renderProgress();$("mainsAnswer").value="";updateMainsWords();$("mainsGuidance").innerHTML="<strong>Draft saved.</strong> Review your structure, examples and conclusion before considering the answer complete."}
-function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="revise")renderFlashcard();if(id==="progress")renderProgress();if(id==="practice")renderMains();window.scrollTo({top:0,behavior:"smooth"})}
+
+const doubtStopWords=new Set(["the","and","for","with","what","when","where","why","how","does","did","are","was","were","can","could","should","would","about","from","that","this","into","between","have","has","had","its","their","they","them","you","your","our","which","who","whom","than","then","also","explain","explain","tell","me","please","is","in","on","of","to","a","an","or","be","as","at","by","it","do","i"]);
+function doubtTerms(value){return String(value||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(t=>t.length>2&&!doubtStopWords.has(t))}
+function findDoubtMatches(question){const terms=doubtTerms(question);if(!terms.length)return[];return allStories().map(s=>{const title=(s.title||"").toLowerCase(),summary=(s.summary||"").toLowerCase(),body=(s.body||[]).join(" ").toLowerCase(),category=(s.category||"").toLowerCase(),relevance=(s.relevance||"").toLowerCase(),hay=title+" "+summary+" "+body+" "+category+" "+relevance;let score=0;for(const term of terms){if(title.includes(term))score+=5;if(summary.includes(term))score+=3;if(body.includes(term))score+=1;if(category.includes(term)||relevance.includes(term))score+=2}const exactPhrase=title.includes(String(question).toLowerCase().trim());if(exactPhrase)score+=8;return{story:s,score,terms}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||(new Date(b.story.publishedAt||0)-new Date(a.story.publishedAt||0))).slice(0,4)}
+function renderDoubtHistory(){$("doubtCount").textContent=doubtHistory.length+" saved questions";$("doubtHistory").innerHTML=doubtHistory.length?doubtHistory.slice().reverse().map(d=>'<div class="doubt-history-item '+(d.resolved?"resolved":"")+'"><div class="question">'+escapeHtml(d.question)+'</div><div class="relevance">'+escapeHtml(dateLabel(d.askedAt))+(d.resolved?" · Resolved":" · Open")+'</div><div class="doubt-history-actions"><button onclick="reaskDoubt(\''+d.id+'\')">Ask again</button><button onclick="toggleDoubtResolved(\''+d.id+'\')">'+(d.resolved?"Reopen":"Mark resolved")+'</button><button onclick="deleteDoubt(\''+d.id+'\')">Remove</button></div></div>').join(""):'<div class="empty">Your saved questions will appear here.</div>'}
+function displayDoubtResults(question,matches){if(!matches.length){$("doubtResponse").innerHTML='<div class="sourcebox"><strong>I could not find a reliable match in the current study library.</strong><br>Try using the main concept, constitutional article, institution or policy name. You can keep this question in your doubt history and revisit it after adding more notes.</div>';return}const resultHtml=matches.map(match=>{const s=match.story;let excerpt=s.summary||"";if(s.body?.length){const terms=match.terms;const best=s.body.find(p=>terms.some(t=>p.toLowerCase().includes(t)));if(best)excerpt=best.length>460?best.slice(0,457)+"…":best}return '<article class="doubt-result"><div class="meta"><span class="tag">'+escapeHtml(s.category)+'</span><span>'+escapeHtml(s.url?(s.source||"News source"):"Study note")+'</span>'+(s.publishedAt?'<span>· '+escapeHtml(dateLabel(s.publishedAt))+'</span>':'')+'</div><h3>'+escapeHtml(s.title)+'</h3><p>'+escapeHtml(excerpt)+'</p><div class="relevance">'+escapeHtml(s.relevance||"UPSC · KAS")+'</div><button class="linkbtn" onclick="openArticle(\''+String(s.id)+'\')">Open related material →</button></article>'}).join("");$("doubtResponse").innerHTML='<div class="section"><h2>Relevant study material</h2><span>'+matches.length+' matches</span></div><div class="sourcebox"><strong>Question:</strong><br>'+escapeHtml(question)+'<br><br>These are the closest matches in your saved learning library and fetched news feed. They are source references, not a newly generated answer.</div>'+resultHtml}
+function answerDoubt(save=true){const question=$("doubtInput").value.trim();if(question.length<4){$("doubtInput").focus();return}const matches=findDoubtMatches(question);currentDoubtMatches=matches;if(save){doubtHistory.push({id:"d"+Date.now(),question,askedAt:new Date().toISOString(),resolved:false});doubtHistory=doubtHistory.slice(-60);localStorage.setItem("dailybrief-doubts",JSON.stringify(doubtHistory))}displayDoubtResults(question,matches);renderDoubtHistory()}
+window.reaskDoubt=id=>{const item=doubtHistory.find(d=>d.id===id);if(!item)return;$("doubtInput").value=item.question;answerDoubt(false);$("doubtInput").focus();window.scrollTo({top:0,behavior:"smooth"})};
+window.toggleDoubtResolved=id=>{const item=doubtHistory.find(d=>d.id===id);if(!item)return;item.resolved=!item.resolved;localStorage.setItem("dailybrief-doubts",JSON.stringify(doubtHistory));renderDoubtHistory()};
+window.deleteDoubt=id=>{doubtHistory=doubtHistory.filter(d=>d.id!==id);localStorage.setItem("dailybrief-doubts",JSON.stringify(doubtHistory));renderDoubtHistory()};
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="revise")renderFlashcard();if(id==="progress")renderProgress();if(id==="practice")renderMains();if(id==="ask")renderDoubtHistory();window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
 $("search").addEventListener("input",render);$("back").addEventListener("click",()=>show("briefing"));$("sortRelevant").addEventListener("click",()=>setFeedSort("relevance"));$("sortLatest").addEventListener("click",()=>setFeedSort("latest"));
@@ -154,7 +249,7 @@ let theme=localStorage.getItem("dailybrief-theme")||"light";document.documentEle
 function drawQuiz(){if(questionIndex>=questions.length){$("quizBox").innerHTML='<h2>Quiz complete</h2><p>You scored '+score+' out of '+questions.length+'.</p><button class="softbtn" onclick="restartQuiz()">Try again</button>';return}const q=questions[questionIndex];$("quizBox").innerHTML='<div class="meta">QUESTION '+(questionIndex+1)+' OF '+questions.length+'</div><p class="quizq"><strong>'+q.q+'</strong></p>'+q.opts.map((o,i)=>'<button class="answer" onclick="answerQuiz('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join("")+'<div id="feedback" class="notice"></div>'}
 window.answerQuiz=i=>{const q=questions[questionIndex];const buttons=$("quizBox").querySelectorAll(".answer");buttons.forEach(b=>b.disabled=true);buttons[q.a].classList.add("correct");const right=i===q.a;if(right)score++;else buttons[i].classList.add("wrong");practiceStats.attempts=(Number(practiceStats.attempts)||0)+1;if(right)practiceStats.correct=(Number(practiceStats.correct)||0)+1;localStorage.setItem("dailybrief-practice",JSON.stringify(practiceStats));recordStudyActivity();renderProgress();$("feedback").innerHTML=(right?"Correct. ":"Not quite. ")+q.why+' <button class="linkbtn" onclick="nextQuestion()">Next →</button>'};
 window.nextQuestion=()=>{questionIndex++;drawQuiz()};window.restartQuiz=()=>{questionIndex=0;score=0;drawQuiz()};
-drawQuiz();render();$("mainsPrompt").innerHTML=mainsQuestions.map((q,i)=>'<option value="'+i+'">'+escapeHtml(q.q)+'</option>').join("");$("mainsPrompt").addEventListener("change",renderMains);$("mainsAnswer").addEventListener("input",updateMainsWords);$("saveMains").addEventListener("click",saveMainsDraft);renderMains();renderFlashcard();renderProgress();const lastUpdated=localStorage.getItem("dailybrief-news-updated");if(lastUpdated)$("feedStatus").textContent="Last updated "+dateLabel(lastUpdated)+" · showing saved feed";$("refresh").addEventListener("click",()=>loadNews(true));loadNews(false);
+drawQuiz();render();$("doubtForm").addEventListener("submit",e=>{e.preventDefault();answerDoubt(true)});renderDoubtHistory();$("mainsPrompt").innerHTML=mainsQuestions.map((q,i)=>'<option value="'+i+'">'+escapeHtml(q.q)+'</option>').join("");$("mainsPrompt").addEventListener("change",renderMains);$("mainsAnswer").addEventListener("input",updateMainsWords);$("saveMains").addEventListener("click",saveMainsDraft);renderMains();renderFlashcard();renderProgress();const lastUpdated=localStorage.getItem("dailybrief-news-updated");if(lastUpdated)$("feedStatus").textContent="Last updated "+dateLabel(lastUpdated)+" · showing saved feed";$("refresh").addEventListener("click",()=>loadNews(true));loadNews(false);
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("install").hidden=false});$("install").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else alert("On iPhone, open this site in Safari, tap Share, then Add to Home Screen.")};
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
