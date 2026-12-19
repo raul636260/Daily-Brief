@@ -1,29 +1,35 @@
 # DailyBrief
 
-Mobile-first public-facing current-affairs learning prototype for balanced UPSC and KAS preparation.
+Mobile-first current-affairs reading and revision companion for UPSC and KAS preparation.
 
 ## Deploy
-This is a static website. Import this repository into Vercel and set:
+This is a static-first website with one serverless news endpoint. Import the repository into Vercel and use:
 - Framework preset: Other
 - Build command: leave blank
 - Output directory: .
 - Root directory: /
 
-No environment variables are required for this frontend prototype.
+No environment variables or npm dependencies are required for the current version.
+
+## Current features
+- iPhone-first responsive interface with desktop support
+- PWA install support, app icon and offline app shell
+- Light and dark themes
+- Live RSS-powered current-affairs feed
+- Manual refresh button and last-updated/source availability status
+- Category filters for National, Karnataka, International, Economy, Environment, Science & Tech and Agriculture
+- Search across current stories and background notes
+- Publisher, publication date and source link on each live story
+- Short RSS excerpts with links to the publisher's original report
+- Local saved stories, archive and multiple-choice quiz
+
+## News sources
+The API at `/api/news` fetches RSS feeds from the Press Information Bureau and The Hindu section feeds for India, Karnataka, Bengaluru, world affairs, economy, environment, science and agriculture. It deduplicates stories, keeps recent items, labels categories and returns the original publisher links.
+
+Feed availability and story counts can vary by publisher. If one source is temporarily unavailable, the endpoint returns stories from the remaining sources and reports partial availability.
+
+## Content and functionality boundaries
+The feed displays publisher headlines and short RSS excerpts; it does not reproduce complete articles or yet generate AI explainers. Always open the linked source for full reporting and verify important facts against original government documents or official notifications. The current version does not include user accounts or cross-device sync.
 
 ## Local preview
-Run `python -m http.server 8000` from this directory and open `http://localhost:8000`.
-
-## Included in this MVP
-- iPhone-first responsive layout with desktop support
-- Light and dark themes
-- News-topic category filters and search
-- Article explainer view
-- Local saved stories (stored in this browser)
-- Archive section and multiple-choice quiz
-- PWA manifest, service worker and app icon
-
-## Content and functionality status
-The included stories are evergreen educational learning notes, not live news reports. This version does not yet ingest RSS/news feeds, verify current reporting, generate AI summaries, provide user accounts, or sync saved items between devices. These are planned for the next milestone.
-
-Before public launch, add a backend news pipeline with trusted source URLs, original publication timestamps, deduplication, provenance, syllabus tags and editorial review. Keep all API keys server-side.
+Run `python -m http.server 8000` from this directory and open `http://localhost:8000`. The live news endpoint requires deployment on Vercel.
